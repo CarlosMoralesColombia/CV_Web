@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web_CM</title>
+    <title>Web_CV</title>
     <link rel="stylesheet" href="estilo_cv.css">
 </head>
 
@@ -52,7 +52,6 @@
     </footer>
 
     <!-- Aca inicia la funcionalidad del proyecto. -->
-    <!-- Aca inicia la funcionalidad del proyecto. -->
     <script type="module">
         import * as proyectosModule from './proyectos.js';
 
@@ -81,6 +80,22 @@
                     if (proyecto.enlace) {
                         visualLink.href = proyecto.enlace;
                         visualLink.style.display = 'inline-block';
+
+                        const esPdf = new URL(proyecto.enlace, window.location.href)
+                            .pathname
+                            .toLowerCase()
+                            .endsWith('.pdf');
+
+                        if (esPdf) {
+                            visualLink.setAttribute('download', '');
+                            visualLink.removeAttribute('target');
+                            visualLink.textContent = 'Descargar';
+                        } else {
+                            visualLink.removeAttribute('download');
+                            visualLink.target = '_blank';
+                            visualLink.rel = 'noopener noreferrer';
+                            visualLink.textContent = 'Ir al proyecto';
+                        }
                     } else {
                         visualLink.href = '#';
                         visualLink.style.display = 'none';
@@ -88,8 +103,8 @@
                 }
 
                 // Actualiza el iframe con el archivo PDF correspondiente al proyecto seleccionado
-                if (pdfFrame && proyecto.enlace) {
-                    pdfFrame.src = proyecto.enlace;
+                if (pdfFrame && (proyecto.pdf || proyecto.enlace)) {
+                    pdfFrame.src = proyecto.pdf || proyecto.enlace;
                 }
             });
 
